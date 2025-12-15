@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Menu</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: #e8a51e;
+}
+.container{
+    width: 900px;
+    margin: auto;
+    display: flex;
+    gap: 20px;
+}
+.productos, .carrito{
+    background: rgb(237, 214, 150);
+    padding: 15px;
+    border-radius: 10px;
+    width: 50%;
+}
+.producto{
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+button{
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+.total{
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+footer{
+    background-color: rgb(240, 229, 200);
+}
+table{
+    background-color: aliceblue;
+    width: 100%;
+    text-align: center;
+    border: 1px solid black;
+}
+th, td {
+        background-color: rgb(243, 210, 166);
+    width: 12%;
+    text-align: center;
+    border: 1px solid black;}
+    form{
+    width: 400px;
+    margin: auto;
+    background: #f7f7b2;
+    padding: 15px;
+    border-radius: 10px;
+}
+label{ display:block; margin-top:10px; }
+input, select, textarea, button{
+    width: 100%;
+    margin-top: 5px;
+    height: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="text-align:center;">Menú</h1>
+
+<div class="container">
+
+<div class="productos">
+    <div class="producto">
+        <img src="Img/tacos-mexicanos.webp" alt="taquitos">
+        <p>Tacos - $10</p>
+        <button onclick="agregar('Tacos',10)">Agregar</button>
+    </div>
+    <div class="producto">
+        <img src="Img/Enchilada.webp" alt="Enchiladas">
+        <p>Enchiladas - $75</p>
+        <button onclick="agregar('Enchiladas',75)">Agregar</button>
+    </div>
+    <div class="producto">
+        <img src="Img/Sin confirmar 562076.crdownload" alt="burguer">
+        <p>Hamburguesa - $60</p>
+        <button onclick="agregar('Hamburguesa',60)">Agregar</button>
+    </div>
+    <div class="producto">
+        <img src="Img/lasaña.jpg" alt="lasaka">
+        <p>lasaña - $60</p>
+        <button onclick="agregar('lasaña',100)">Agregar</button>
+    </div>
+    <div class="producto">
+        <img src="Img/agua.jpg" alt="agua">
+        <p>Agua - $20</p>
+        <button onclick="agregar('agua',20)">Agregar</button>
+    </div>
+    <div class="producto">
+        <img src="Img/Coca.jpg" alt="refresco">
+        <p>Refresco - $30</p>
+        <button onclick="agregar('refresco',30)">Agregar</button>
+    </div>
+</div>
+
+
+<div class="carrito">
+    <h2>Carrito</h2>
+    <div id="lista"></div>
+    <p class="total">Total: $<span id="total">0</span></p>
+</div>
+
+</div>
+
+<div>
+    <body>
+<form actio onsubmit="enviarWhatsApp(); return false;">
+    <label>Nombre</label>
+    <input type="text" id="nombre" required>
+
+    <label>Platillo</label>
+    <select id="platillo"  required>
+        <option value="">Selecciona</option>
+        <option value="tacos">Tacos</option>
+        <option value="enchiladas">Enchiladas</option>
+        <option value="pozole">pozole</option>
+        <option value="corundas">corundas</option>
+        <option value="horchata">agua de hotchata</option>
+        <option value="jamaica">agua de jamaica</option>
+        <option value="refresco">refresco</option>
+    </select>
+    <label>Cantidad</label>
+ <input type="number" id="cantidad" min="1" value="1" >
+    <label for="text">
+        <textarea name="Algo por agregar" id=""></textarea>
+    </label>
+
+
+    <label>Dirección</label>
+    <textarea id="direccion" placeholder="Algo por agregar"></textarea>
+  
+
+    <button type="submit">Enviar pedido</button>
+
+</form>
+</div>
+</div>
+
+<script>
+let carrito = [];
+let total = 0;
+
+function agregar(nombre, precio){
+    carrito.push({nombre, precio});
+    total += precio;
+    mostrarCarrito();
+}
+
+function mostrarCarrito(){
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    carrito.forEach((item, index) => {
+        lista.innerHTML += 
+        `<p>${item.nombre} - $${item.precio}
+        <button onclick="eliminar(${index})">quitar</button></p>`;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function eliminar(index){
+    total -= carrito[index].precio;
+    carrito.splice(index, 1);
+    mostrarCarrito();
+}
+
+</script>
+<script>function enviarWhatsApp(){
+    let nombre = document.getElementById("nombre").value;
+    let platillo = document.getElementById("platillo").value;
+    let cantidad = document.getElementById("cantidad").value;
+    let direccion = document.getElementById("direccion").value;
+
+    let mensaje = 
+        "Pedido de comida:%0A" +
+        "Nombre: " + nombre + "%0A" +
+        "Platillo: " + platillo + "%0A" +
+        "Cantidad: " + cantidad + "%0A" +
+        "Dirección: " + direccion;
+
+    let telefono = "524436868993";
+
+    let url = "https://api.whatsapp.com/send?phone=" 
+              + telefono + "&text=" + mensaje;
+
+    window.open(url, "_blank");
+}</script>
+<br><br>
+<footer>
+    <table>
+        <tr>
+            <th>corundas</th>
+            <th>tacos</th>
+            <th>pozole</th>
+            <th>enchiladas</th>
+            <th>agua de jamaica</th>
+            <th>agua de horchata</th>
+            <th>refresco</th>
+        </tr>
+        <tr>
+            <td><img src="img/corundas.jpg" alt="corundas"></td>
+            <td><img src="img/tacos.jpg" alt="tacos"></td>
+            <td><img src="img/pozole.avif" alt="pozole"></td>
+            <td><img src="img/enchiladas.webp" alt="enchiladas"></td>
+            <td><img src="img/jamaica.avif" alt="jamaica"></td>
+            <td><img src="img/horchata.jpg" alt="horchata"></td>
+            <td><img src="img/refresco.jpg" alt="refresco"></td>
+        </tr>
+        <tr>
+            <td>crema, queso, salsa</td>
+            <td>maziza, cebolla, cilantro, salsa, limon</td>
+            <td>lechuga, salsa, queso</td>
+            <td>tortilla, queso, pollo, salsa roja</td>
+            <td>jamaica, con o sin azucar</td>
+            <td>horchata nomas</td>
+            <td>coca, sidral, pepsi, manzanita</td>
+        </tr>
+    </table>
+</footer>
+
+</body>
+</html>
